@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgePlantX</title>
+<style>
+  :root { --bg:#f6f7f4; --card:#ffffff; --ink:#1f2a1f; --muted:#5d6b5d; --line:#dfe4da; --accent:#2f7d32; --warn:#b45309; --bad:#b3261e; --ok:#2f7d32; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121712; --card:#1b231b; --ink:#e8efe6; --muted:#a3b2a1; --line:#2c382b; --accent:#6fcf74; --warn:#f0b36a; --bad:#ff8a80; --ok:#6fcf74; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.5rem; margin:8px 0 2px; } h2 { font-size:1.1rem; margin:0 0 8px; }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .upload { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  input[type=file] { flex:1 1 240px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 18px; font-size:1rem; cursor:pointer; }
+  @media (prefers-color-scheme: dark) { button { color:#0e1a0e; } }
+  button:disabled { opacity:.6; cursor:wait; }
+  .err { border-color:var(--bad); color:var(--bad); }
+  .row { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  figure { margin:0; text-align:center; flex:1 1 220px; max-width:280px; }
+  figure img { width:100%; border-radius:8px; border:1px solid var(--line); display:block; }
+  figcaption { font-size:.85rem; color:var(--muted); margin-top:4px; }
+  .headline { font-size:1.25rem; font-weight:600; margin:0 0 4px; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:.85rem; border:1px solid var(--line); margin-right:6px; }
+  .pill.ok { color:var(--ok); border-color:var(--ok); } .pill.warn { color:var(--warn); border-color:var(--warn); } .pill.bad { color:var(--bad); border-color:var(--bad); }
+  .bar { height:14px; background:var(--line); border-radius:7px; overflow:hidden; margin:6px 0; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  .warnbox { border-left:4px solid var(--warn); padding:6px 10px; background:rgba(180,83,9,.08); margin:8px 0; }
+  ol, ul { padding-left:1.2rem; margin:6px 0; } li { margin:4px 0; }
+  small, .muted { color:var(--muted); }
+  a { color:var(--accent); } table { border-collapse:collapse; width:100%; } td { padding:3px 0; vertical-align:top; }
+  .foot { font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>EdgePlantX</h1>
+  <p class="sub">Plant disease check from a leaf photo. Works offline. Gives the disease, how much of the leaf is affected, where the model looked, and organic advice.</p>
+
+  <form class="card upload" id="f" action="/analyze" method="post" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" capture="environment" required>
+    <button type="submit" id="b">Check leaf</button>
+    <small class="muted" style="flex-basis:100%">Tip: one leaf filling the frame, daylight, plain background. Max {{ max_mb }} MB.</small>
+  </form>
+
+  {% if error %}<div class="card err">{{ error }}</div>{% endif %}
+
+  {% if result %}
+  {% set d = result.disease %}{% set s = result.severity %}{% set a = result.advice %}
+  <div class="card">
+    <p class="headline">{{ d.pretty }}</p>
+    <span class="pill {{ 'ok' if d.confidence >= 0.75 else 'warn' if d.confidence >= 0.60 else 'bad' }}">confidence {{ (d.confidence*100)|round|int }}%</span>
+    {% if result.status == 'uncertain' %}<span class="pill bad">not sure</span>{% endif %}
+    {% if result.status == 'no_leaf' %}<span class="pill bad">no leaf found</span>{% endif %}
+    {% if result.status == 'healthy' %}<span class="pill ok">healthy</span>{% endif %}
+    <p class="muted" style="margin:8px 0 0">Other possibilities:
+      {% for t in d.top3[1:] %}{{ t['class'].replace('___',' - ').replace('_',' ') }} ({{ (t.prob*100)|round|int }}%){{ ', ' if not loop.last }}{% endfor %}</p>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <figure><img src="{{ result.images.original }}" alt="your photo"><figcaption>Your photo</figcaption></figure>
+      <figure><img src="{{ result.images.gradcam }}" alt="Grad-CAM"><figcaption>Where the model looked (red = most important)</figcaption></figure>
+      <figure><img src="{{ result.images.severity }}" alt="severity"><figcaption>Leaf (green) and affected area (red)</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Severity</h2>
+    {% if s.applicable and not s.measured %}
+      <div>Could not be measured: the leaf outline was not clearly found in the photo (very dark leaf or busy background). Try a lighter, plain background.</div>
+    {% elif s.applicable and s.level %}
+      <div><strong>{{ s.level }}</strong> &middot; {{ s.percent }}% of the leaf is affected</div>
+      <div class="bar"><span style="width: {{ [s.percent, 100]|min }}%"></span></div>
+      <small>Measured from the leaf photo by the severity model (lesion area / leaf area). Levels: under 1% trace, under 10% mild, under 30% moderate, above severe.</small>
+    {% elif result.status == 'healthy' %}
+      <div>Not needed: the leaf looks healthy.</div>
+    {% else %}
+      <div>Not applicable for this problem: it does not make distinct spots, so the affected area cannot be measured from the photo.</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>{{ 'Advice' if result.status in ('ok','healthy') else 'What to do now' }}</h2>
+    <p style="margin:0 0 6px"><strong>{{ a.headline }}</strong></p>
+    {% if a.verify_note %}<div class="warnbox">{{ a.verify_note }}</div>{% endif %}
+    {% if a.steps %}<ol>{% for st in a.steps %}<li>{{ st }}</li>{% endfor %}</ol>{% endif %}
+    {% if a.organic_options %}<h2 style="margin-top:12px">Organic options</h2><ul>{% for o in a.organic_options %}<li>{{ o }}</li>{% endfor %}</ul>
+    {% elif a.organic_note %}<p><strong>Organic options:</strong> {{ a.organic_note }}</p>{% endif %}
+    {% if a.sources %}<h2 style="margin-top:12px">Sources</h2><table>{% for so in a.sources %}<tr><td>[{{ so.id }}]</td><td>{{ so.title }}<br><small><a href="{{ so.url }}" target="_blank" rel="noopener">{{ so.url }}</a></small></td></tr>{% endfor %}</table>{% endif %}
+    <p class="foot" style="margin-top:12px">{{ a.disclaimer }}</p>
+  </div>
+
+  <p class="foot">Processed on this device in {{ result.timing_ms.total }} ms (disease {{ result.timing_ms.disease }} ms, Grad-CAM {{ result.timing_ms.gradcam }} ms, severity {{ result.timing_ms.severity }} ms). No photo is stored or sent anywhere.</p>
+  {% endif %}
+</main>
+<script>
+  document.getElementById('f').addEventListener('submit', function(){ var b=document.getElementById('b'); b.disabled=true; b.textContent='Checking...'; });
+</script>
+</body>
+</html>
