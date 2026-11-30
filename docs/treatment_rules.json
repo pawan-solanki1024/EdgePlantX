@@ -1,0 +1,615 @@
+{
+  "version": "1.0",
+  "researched": "2026-11-27",
+  "disclaimer": "This is general guidance from university extension sources, not a diagnosis or a prescription. Confirm the disease with a local expert before spraying. Always follow the product label and your organic standard; check that a product is permitted for organic use and registered where you farm. Product examples come mostly from US sources; check what is available and allowed where you farm.",
+  "severity_levels": [
+    "Healthy/Trace",
+    "Mild",
+    "Moderate",
+    "Severe"
+  ],
+  "confidence": {
+    "uncertain_below": 0.6,
+    "verify_below": 0.75,
+    "note": "Provisional. Calibrate on the validation set: the model uses label smoothing, so confidences are lower than usual (correct predictions in testing ranged roughly 58-95%, mistakes 29-63%)."
+  },
+  "sources": {
+    "S1": {
+      "title": "UC IPM - Apple scab",
+      "url": "https://ipm.ucanr.edu/agriculture/apple/apple-scab/"
+    },
+    "S2": {
+      "title": "Penn State Extension - Pest management in apples in home fruit plantings",
+      "url": "https://extension.psu.edu/pest-management-in-apples-in-home-fruit-plantings"
+    },
+    "S3": {
+      "title": "Oklahoma State Extension - Cedar-apple rust",
+      "url": "https://extension.okstate.edu/fact-sheets/cedar-apple-rust"
+    },
+    "S4": {
+      "title": "Penn State Extension - Black rot and frogeye leaf spot",
+      "url": "https://extension.psu.edu/pome-fruit-disease-black-rot-and-frogeye-leaf-spot"
+    },
+    "S5": {
+      "title": "Cornell CALS - Management of corn diseases in New York",
+      "url": "https://cals.cornell.edu/field-crops/corn/diseases-corn/management"
+    },
+    "S6": {
+      "title": "NDSU Extension - Early blight in potato",
+      "url": "https://www.ndsu.edu/agriculture/ag-hub/publications/early-blight-potato"
+    },
+    "S7": {
+      "title": "University of Delaware - Late blight management in organic potatoes and tomatoes",
+      "url": "https://sites.udel.edu/weeklycropupdate/?p=5940"
+    },
+    "S8": {
+      "title": "University of Minnesota Extension - Late blight",
+      "url": "https://extension.umn.edu/diseases/late-blight"
+    },
+    "S9": {
+      "title": "University of Minnesota - Tomato leaf spots (fruit and vegetable IPM blog, 2022)",
+      "url": "https://blog-fruit-vegetable-ipm.extension.umn.edu/2022/07/as-fruit-sets-leaf-spots-follow-tomato.html"
+    },
+    "S10": {
+      "title": "Cornell - Foliar diseases of tomato (organic product trials)",
+      "url": "https://blogs.cornell.edu/livegpath/research/foliar-diseases-of-tomato"
+    },
+    "S11": {
+      "title": "University of Minnesota Extension - Tomato leaf mold",
+      "url": "https://extension.umn.edu/diseases/leaf-mold-tomato"
+    },
+    "S12": {
+      "title": "UConn IPM - Tomato spider mites",
+      "url": "https://ipm.cahnr.uconn.edu/tomato-spider-mites/"
+    },
+    "S13": {
+      "title": "UF/IFAS - Tomato yellow leaf curl virus",
+      "url": "https://ask.ifas.ufl.edu/publication/IN695"
+    },
+    "S14": {
+      "title": "University of Minnesota Extension - Tomato viruses",
+      "url": "https://extension.umn.edu/disease-management/tomato-viruses"
+    }
+  },
+  "classes": {
+    "Apple___Apple_scab": {
+      "plant": "Apple",
+      "disease": "Apple scab",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that overwinters in fallen leaves and spots leaves and fruit in wet spring weather.",
+      "cultural": [
+        "Rake up and remove fallen leaves soon after they drop; do not leave fruit on the ground from one season to the next.",
+        "Prune every year so the canopy has good air flow and dries quickly.",
+        "When planting new trees, choose scab-resistant apple varieties."
+      ],
+      "organic": [
+        "Sulfur: wettable or micronized sulfur, and lime sulfur, are organically acceptable protectant sprays; start at green tip and repeat through spring, with full coverage.",
+        "Fixed copper is also organically acceptable, but check each product, because not all copper compounds are approved.",
+        "Cautions from the source: lime sulfur can burn leaves in warm weather and does not mix with most other sprays; do not use sulfur or lime sulfur within 3 weeks of an oil spray; copper can russet fruit at higher rates."
+      ],
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "UC IPM guidance was written for California and last updated 2015; timing and products differ by region.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Apple___Black_rot": {
+      "plant": "Apple",
+      "disease": "Black rot",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that survives in cankers, dead wood and mummified fruit and rots fruit and spots leaves (frogeye).",
+      "cultural": [
+        "Sanitation is the main control: prune out cankers, dead branches and twigs, and remove all mummified fruit.",
+        "Cut cankers off at least 15 inches below the lower end of the canker.",
+        "Burn or bury the prunings away from the orchard.",
+        "Control fire blight (prune out infected wood), because the fungus often invades tissue killed by it.",
+        "Remove rotting fruit from the tree and ground, avoid wounding fruit, and cool fruit after picking."
+      ],
+      "organic": [],
+      "organic_note": "The sources reviewed list no organic spray for black rot. Rely on sanitation and ask your local extension office about permitted products.",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "Sanitation advice is well supported; no organic spray option was found in the sources reviewed.",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Apple___Cedar_apple_rust": {
+      "plant": "Apple",
+      "disease": "Cedar apple rust",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Rust fungus that needs both apple and red cedar/juniper; spores blow from cedar galls to apple leaves in spring.",
+      "cultural": [
+        "Remove red cedar or juniper trees near the orchard if you can. If cedars grow north or north-west of the apples, within about a quarter mile matters; if south or south-west, a mile or more.",
+        "If you cannot remove the cedars, prune the galls off in late winter before the orange horns form (this does not help if a neighbour's cedars carry galls).",
+        "Plant rust-resistant apples (the Oklahoma State sheet lists Red Delicious, Liberty, McIntosh and William's Pride as highly resistant)."
+      ],
+      "organic": [],
+      "organic_note": "The sources reviewed mention no organic-compatible spray for cedar apple rust; the listed fungicides are conventional. Use the cultural steps above.",
+      "sources": [
+        "S2",
+        "S3"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "Control without conventional fungicides rests on removing hosts and resistant varieties.",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Apple___healthy": {
+      "plant": "Apple",
+      "disease": "Healthy",
+      "kind": "healthy",
+      "severity_applicable": false,
+      "aggressive": false,
+      "summary": "No disease detected.",
+      "cultural": [
+        "Prune every year for air flow so leaves dry quickly.",
+        "Remove fallen leaves and rotting or mummified fruit.",
+        "Check leaves regularly, especially after wet weather."
+      ],
+      "organic": [],
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "evidence": "general",
+      "evidence_note": "General prevention from apple extension guidance.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "plant": "Corn (maize)",
+      "disease": "Gray leaf spot (Cercospora)",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that survives in corn residue and builds up in corn-after-corn fields in humid weather.",
+      "cultural": [
+        "Rotate: avoid growing corn on the same land year after year, because this disease builds up in corn monoculture, especially under reduced tillage.",
+        "Thoroughly bury or break down the previous crop residue, especially after a year with serious disease.",
+        "Choose hybrids with resistance or tolerance for the next season.",
+        "Avoid low-lying, shaded fields with poor air movement, keep soil pH at 6.0 or above, and avoid too much nitrogen or too little potassium."
+      ],
+      "organic": [],
+      "organic_note": "No non-synthetic fungicide is described in the source. Management is hybrid choice, rotation and residue management. A foliar fungicide is generally considered when disease is on most plants at or just below the ear leaf by tassel emergence; that is a conventional decision.",
+      "sources": [
+        "S5"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "Cornell guidance for New York; the source gives no firm spray threshold.",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Corn_(maize)___Common_rust_": {
+      "plant": "Corn (maize)",
+      "disease": "Common rust",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Rust fungus with brown pustules; today a minor problem where hybrids are resistant.",
+      "cultural": [
+        "Plant resistant hybrids; most current hybrids resist common rust, but it can return if resistant hybrids are not used.",
+        "Plant early unless soils are cold and wet, and avoid low-lying, shaded fields with constant high humidity.",
+        "Keep fertility balanced (soil pH 6.0 or above, not too much nitrogen)."
+      ],
+      "organic": [],
+      "organic_note": "The source describes no non-synthetic option. Use resistant hybrids and the cultural steps.",
+      "sources": [
+        "S5"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "Cornell guidance for New York.",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "plant": "Corn (maize)",
+      "disease": "Northern leaf blight",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that survives in corn residue; spores can also blow in from far away.",
+      "cultural": [
+        "Choose hybrids with resistance; this matters even away from infested residue, because spores travel long distances.",
+        "Rotate away from corn and bury residue thoroughly, especially after a year with serious disease.",
+        "Avoid low-lying, shaded fields with poor air drainage; keep fertility balanced (pH 6.0 or above)."
+      ],
+      "organic": [],
+      "organic_note": "The source describes no non-synthetic option. A foliar fungicide is a conventional decision made when disease is on most plants at or below the ear leaf by tassel emergence.",
+      "sources": [
+        "S5"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "Cornell guidance for New York; no firm thresholds exist.",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Corn_(maize)___healthy": {
+      "plant": "Corn (maize)",
+      "disease": "Healthy",
+      "kind": "healthy",
+      "severity_applicable": false,
+      "aggressive": false,
+      "summary": "No disease detected.",
+      "cultural": [
+        "Rotate crops and bury residue to keep leaf diseases from building up.",
+        "Choose resistant hybrids and keep fertility balanced.",
+        "Scout regularly, especially in humid weather."
+      ],
+      "organic": [],
+      "sources": [
+        "S5"
+      ],
+      "evidence": "general",
+      "evidence_note": "General prevention from corn extension guidance.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Potato___Early_blight": {
+      "plant": "Potato",
+      "disease": "Early blight",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that spots leaves with dark rings; stressed plants are hit hardest.",
+      "cultural": [
+        "Rotate potatoes with non-host crops for at least 3 years (3 to 4 is better).",
+        "Do not let plants run short of nitrogen or phosphorus; stressed plants are more vulnerable.",
+        "Water so leaves are not wet for long, and so leaves dry before nightfall.",
+        "Choose late-maturing varieties; early-maturing varieties are generally more susceptible.",
+        "Remove weed hosts such as hairy nightshade.",
+        "Start scouting when plants are about 12 inches tall, and watch edges next to last year's potato field."
+      ],
+      "organic": [],
+      "organic_note": "The source mentions no organic option for early blight. Use the cultural steps and ask your local extension office about permitted products.",
+      "sources": [
+        "S6"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "NDSU guidance is for commercial fields; sprays listed there are conventional.",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Potato___Late_blight": {
+      "plant": "Potato",
+      "disease": "Late blight",
+      "kind": "oomycete",
+      "severity_applicable": true,
+      "aggressive": true,
+      "summary": "Fast, destructive water-mould disease that spreads quickly in cool, wet weather.",
+      "cultural": [
+        "Plant certified seed potatoes and destroy cull piles before the season (bury them or work them into the soil).",
+        "Control volunteer potato plants, which can grow from infected tubers.",
+        "Keep leaves dry: drip or soaker irrigation, watering in the morning, and wide spacing for air flow.",
+        "Rotate: do not plant tomatoes, potatoes, peppers or eggplant where they grew in the last 3 to 4 years.",
+        "Use resistant varieties where available (resistance varies by variety and by the local blight strain).",
+        "Late blight is a community problem: tell neighbouring growers and your local extension office."
+      ],
+      "organic": [
+        "Copper gave the best control in organic field trials. Apply it before the disease starts; it is a protectant, not a cure. Copper was estimated to extend plant productivity by about 2 to 4 weeks."
+      ],
+      "escalation": [
+        "If late blight is out of hand, the source advises destroying the crop to protect your farm and neighbouring fields; weigh this against how close the crop is to harvest.",
+        "If only a few plants are infected, remove them immediately."
+      ],
+      "sources": [
+        "S7",
+        "S8"
+      ],
+      "evidence": "strong",
+      "evidence_note": "Consistent across university sources; organic benefit is from copper only.",
+      "organic_note": "",
+      "caveat": ""
+    },
+    "Potato___healthy": {
+      "plant": "Potato",
+      "disease": "Healthy",
+      "kind": "healthy",
+      "severity_applicable": false,
+      "aggressive": false,
+      "summary": "No disease detected.",
+      "cultural": [
+        "Use certified seed and destroy cull piles and volunteer plants.",
+        "Keep leaves dry with drip irrigation and morning watering.",
+        "Scout often, especially in cool wet weather."
+      ],
+      "organic": [],
+      "sources": [
+        "S6",
+        "S8"
+      ],
+      "evidence": "general",
+      "evidence_note": "General prevention from potato extension guidance.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Soybean___healthy": {
+      "plant": "Soybean",
+      "disease": "Healthy",
+      "kind": "healthy",
+      "severity_applicable": false,
+      "aggressive": false,
+      "summary": "No disease detected.",
+      "caveat": "Note: the training data has no diseased soybean class, so a different soybean problem may not be recognised.",
+      "cultural": [
+        "Check leaves regularly; if you see spots, yellowing or curling, get local advice, because this model has not been trained on soybean diseases."
+      ],
+      "organic": [],
+      "sources": [],
+      "evidence": "general",
+      "evidence_note": "Dataset limitation: healthy soybean only.",
+      "organic_note": "",
+      "escalation": []
+    },
+    "Tomato___Bacterial_spot": {
+      "plant": "Tomato",
+      "disease": "Bacterial spot",
+      "kind": "bacterial",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Bacteria spread by splashing water that spot leaves and fruit; moisture helps them spread.",
+      "cultural": [
+        "Keep up with pruning, tying and weeding; moisture helps these bacteria spread.",
+        "Stake plants and use drip irrigation; straw or plastic mulch reduces splashing.",
+        "Prune off infected leaves, and remove or bury tomato residue promptly; remove nightshade weeds.",
+        "Wait 2 to 3 years before planting tomato, pepper, potato or eggplant in the same spot."
+      ],
+      "organic": [
+        "Copper is a main tool for bacterial spot, but some bacterial strains are copper-resistant, so copper alone may not be enough.",
+        "In Cornell organic trials on a related disease (bacterial speck), copper alone was not enough; control came from alternating copper with a biofungicide programme. Treat this as indicative, not proven for bacterial spot."
+      ],
+      "sources": [
+        "S9",
+        "S10"
+      ],
+      "evidence": "limited",
+      "evidence_note": "Organic advice rests partly on trials of bacterial speck, not bacterial spot.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Tomato___Early_blight": {
+      "plant": "Tomato",
+      "disease": "Early blight",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that makes brown leaf spots with rings, starting on the lowest leaves.",
+      "cultural": [
+        "Stake and tie plants so they stay off the ground and dry quickly; use drip irrigation and straw or plastic mulch to reduce splashing.",
+        "Prune off infected leaves; control weeds (especially nightshade) and remove or bury tomato residue promptly.",
+        "Wait 2 to 3 years before planting tomato, pepper, potato or eggplant in the same spot."
+      ],
+      "organic": [
+        "Fungicides work best as protectants: treat at the first hint of disease. The source says organic products exist but does not name them; check your local guide for organic-approved copper or biofungicide products."
+      ],
+      "sources": [
+        "S9"
+      ],
+      "evidence": "limited",
+      "evidence_note": "Cultural advice is supported; specific organic products were not named in the source.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Tomato___Late_blight": {
+      "plant": "Tomato",
+      "disease": "Late blight",
+      "kind": "oomycete",
+      "severity_applicable": true,
+      "aggressive": true,
+      "summary": "Fast, destructive water-mould disease that spreads quickly in cool, wet weather.",
+      "cultural": [
+        "Inspect transplants before planting; infected transplants can bring in the disease.",
+        "Keep leaves dry: drip or soaker hose, water in the morning, stake or cage plants and space them for air flow.",
+        "Plant tomato where no tomato, potato, pepper or eggplant has grown for 3 to 4 years.",
+        "Control volunteer potatoes and destroy potato cull piles nearby.",
+        "Use resistant varieties where available (they can still show symptoms when conditions strongly favour the disease).",
+        "Remove or bury plants at the end of the season. Late blight is a community problem: tell neighbours and your local extension office."
+      ],
+      "organic": [
+        "Copper gave the best control in organic field trials. Apply before the disease starts; it protects but does not cure."
+      ],
+      "escalation": [
+        "If late blight is out of hand, the source advises destroying the crop to protect your farm and neighbouring fields.",
+        "If only a few plants are infected, remove them immediately."
+      ],
+      "sources": [
+        "S7",
+        "S8"
+      ],
+      "evidence": "strong",
+      "evidence_note": "Consistent across university sources.",
+      "organic_note": "",
+      "caveat": ""
+    },
+    "Tomato___Leaf_Mold": {
+      "plant": "Tomato",
+      "disease": "Leaf mold",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that thrives at relative humidity above 85%, mainly in greenhouses and high tunnels.",
+      "cultural": [
+        "Improve air flow: open vents, use fans, roll up high-tunnel sides, and space plants.",
+        "Use drip irrigation and keep water off the leaves; stake, string or prune to open up the plants.",
+        "Keep greenhouse night temperatures above outdoor temperatures so dew does not form on leaves.",
+        "Disinfect stakes, ties and trellises with 10% household bleach; at season end remove crop residue and burn or bury it away from tomato areas.",
+        "Resistant varieties exist, but the pathogen has many races, so do not rely on them alone; trial them on a small scale first."
+      ],
+      "organic": [
+        "In a New York trial, a copper-based product gave some control. Confirm that the product is labelled for organic use and for greenhouse use."
+      ],
+      "sources": [
+        "S11"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "Humidity and sanitation advice is well supported; organic evidence is from one trial.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "plant": "Tomato",
+      "disease": "Septoria leaf spot",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that makes many small round spots with dark edges, starting on lower leaves.",
+      "cultural": [
+        "Stake and tie plants so they stay off the ground and dry quickly; use drip irrigation and mulch to reduce splashing.",
+        "Prune off infected leaves; control nightshade weeds and remove or bury tomato residue promptly.",
+        "Wait 2 to 3 years before planting tomato, pepper, potato or eggplant in the same spot."
+      ],
+      "organic": [
+        "Cornell organic trials gave mixed results. Fixed copper alternated with a biofungicide worked about as well as the conventional standard, while several biofungicides used alone were ineffective. Check current labels for organic-approved products."
+      ],
+      "sources": [
+        "S9",
+        "S10"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "Organic trial results are from New York and vary by year and product.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "plant": "Tomato",
+      "disease": "Spider mites (two-spotted spider mite)",
+      "kind": "pest",
+      "severity_applicable": false,
+      "aggressive": false,
+      "summary": "Tiny mites that suck leaf sap, causing speckling and webbing; worst in hot, dry weather.",
+      "cultural": [
+        "Check the undersides of leaves with a 10x hand lens, or shake a plant over white paper and look for tiny moving dots.",
+        "Spray plants with a strong stream of water to knock mites off.",
+        "Protect natural enemies such as lady beetles (Stethorus), lacewings and predatory thrips.",
+        "Inspect new plants before bringing them into the growing area."
+      ],
+      "organic": [
+        "Insecticidal soap and horticultural oil (including neem oil) have little effect on beneficial insects, but they only work on contact, so cover the leaf undersides and repeat the sprays."
+      ],
+      "sources": [
+        "S12"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "Mites are not a leaf-spot disease, so no severity percentage is given.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Tomato___Target_Spot": {
+      "plant": "Tomato",
+      "disease": "Target spot",
+      "kind": "fungal",
+      "severity_applicable": true,
+      "aggressive": false,
+      "summary": "Fungus that makes brown spots with rings on leaves and fruit in warm, humid conditions.",
+      "cultural": [
+        "Stake and tie plants, use drip irrigation, mulch, and keep the canopy open so leaves dry quickly (general foliar-disease practice).",
+        "Prune off infected leaves; control weeds and remove or bury tomato residue promptly.",
+        "Rotate: wait 2 to 3 years before planting tomato, pepper, potato or eggplant in the same spot."
+      ],
+      "organic": [
+        "No source on target spot itself could be read. Protectant fungicides work best when used at the first sign of disease; ask your local extension office which organic-approved products are registered."
+      ],
+      "sources": [
+        "S9"
+      ],
+      "evidence": "limited",
+      "evidence_note": "Target-spot-specific guidance could not be retrieved; advice is general tomato foliar-disease practice. Verify before relying on it.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "plant": "Tomato",
+      "disease": "Tomato yellow leaf curl virus (TYLCV)",
+      "kind": "viral",
+      "severity_applicable": false,
+      "aggressive": true,
+      "summary": "Virus spread by whiteflies; infected plants curl, yellow and stop setting fruit. The source describes no cure.",
+      "cultural": [
+        "Prevention is the focus. Use TYLCV-tolerant varieties where possible (they can still carry the virus, so still control whiteflies).",
+        "Remove symptomatic plants early. Treat adult whiteflies first, then bag plants that carry whitefly nymphs, leave them in the sun and dispose of them far from the field.",
+        "Use UV-reflective mulch where whiteflies and the virus are a repeated problem.",
+        "Insect-proof screens or netting can partly keep whiteflies out, mainly in greenhouses.",
+        "Use clean transplants grown away from production fields and inspect them before planting.",
+        "Keep a crop-free period of at least two months, destroy crops within 5 days of final harvest, and do not plant new crops next to old infested ones."
+      ],
+      "organic": [],
+      "organic_note": "The whitefly insecticides listed in the source are conventional. Organic growers rely on resistant varieties, reflective mulch, screens, clean transplants, removing infected plants and sanitation.",
+      "sources": [
+        "S13"
+      ],
+      "evidence": "moderate",
+      "evidence_note": "UF/IFAS guidance is written for Florida field tomato.",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "plant": "Tomato",
+      "disease": "Tomato mosaic virus",
+      "kind": "viral",
+      "severity_applicable": false,
+      "aggressive": true,
+      "summary": "Virus spread by hands, tools, seed and plant debris. There is no cure, and no pesticide works against it.",
+      "cultural": [
+        "Remove suspected plants including roots and bag them; once confirmed, pull and burn them. Do not compost them.",
+        "Wash hands with soap and water before and during plant handling; disinfect tools with a 1-minute soak in a 1:9 germicidal bleach solution, or a 20% nonfat dry milk solution.",
+        "Keep tobacco products away from tomatoes and wash hands after using tobacco.",
+        "Use certified disease-free seed and clean transplants from reputable sources.",
+        "Look for varieties with ToMV or TMV resistance (no variety is fully protective).",
+        "Control weeds that carry the virus, remove or bury plants at the end of the season, and disinfect stakes, ties and wires between seasons."
+      ],
+      "organic": [],
+      "organic_note": "No spray treats this disease; sanitation and prevention are the only controls.",
+      "sources": [
+        "S14"
+      ],
+      "evidence": "strong",
+      "evidence_note": "University of Minnesota guidance; consistent with general tobamovirus management.",
+      "escalation": [],
+      "caveat": ""
+    },
+    "Tomato___healthy": {
+      "plant": "Tomato",
+      "disease": "Healthy",
+      "kind": "healthy",
+      "severity_applicable": false,
+      "aggressive": false,
+      "summary": "No disease detected.",
+      "cultural": [
+        "Stake plants, use drip irrigation and mulch, and keep the canopy open so leaves dry quickly.",
+        "Rotate: wait 2 to 3 years before planting tomato, pepper, potato or eggplant in the same spot.",
+        "Inspect plants and new transplants regularly."
+      ],
+      "organic": [],
+      "sources": [
+        "S9",
+        "S11"
+      ],
+      "evidence": "general",
+      "evidence_note": "General prevention from tomato extension guidance.",
+      "organic_note": "",
+      "escalation": [],
+      "caveat": ""
+    }
+  }
+}

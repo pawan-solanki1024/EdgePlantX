@@ -1,0 +1,78 @@
+{
+  "disease": {
+    "file": "disease_cam_fp32.onnx",
+    "head": "gradcam_head.npz",
+    "img_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "idx_to_class": {
+      "0": "Apple___Apple_scab",
+      "1": "Apple___Black_rot",
+      "2": "Apple___Cedar_apple_rust",
+      "3": "Apple___healthy",
+      "4": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "5": "Corn_(maize)___Common_rust_",
+      "6": "Corn_(maize)___Northern_Leaf_Blight",
+      "7": "Corn_(maize)___healthy",
+      "8": "Potato___Early_blight",
+      "9": "Potato___Late_blight",
+      "10": "Potato___healthy",
+      "11": "Soybean___healthy",
+      "12": "Tomato___Bacterial_spot",
+      "13": "Tomato___Early_blight",
+      "14": "Tomato___Late_blight",
+      "15": "Tomato___Leaf_Mold",
+      "16": "Tomato___Septoria_leaf_spot",
+      "17": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "18": "Tomato___Target_Spot",
+      "19": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "20": "Tomato___Tomato_mosaic_virus",
+      "21": "Tomato___healthy"
+    }
+  },
+  "severity": {
+    "file": "severity_fp32.onnx",
+    "img_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "labels": [
+      "background",
+      "healthy leaf",
+      "lesion"
+    ],
+    "severity_bins": [
+      [
+        1.0,
+        "Healthy/Trace"
+      ],
+      [
+        10.0,
+        "Mild"
+      ],
+      [
+        30.0,
+        "Moderate"
+      ],
+      [
+        101.0,
+        "Severe"
+      ]
+    ]
+  }
+}
