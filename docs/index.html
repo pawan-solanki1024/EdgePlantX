@@ -11,8 +11,11 @@
   :root { --bg:#f6f7f4; --card:#ffffff; --ink:#1f2a1f; --muted:#5d6b5d; --line:#dfe4da; --accent:#2f7d32; --warn:#b45309; --bad:#b3261e; --ok:#2f7d32; }
   @media (prefers-color-scheme: dark) { :root { --bg:#121712; --card:#1b231b; --ink:#e8efe6; --muted:#a3b2a1; --line:#2c382b; --accent:#6fcf74; --warn:#f0b36a; --bad:#ff8a80; --ok:#6fcf74; } }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:880px; margin:0 auto; padding:16px; }
+   body { margin:0; color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100vh;
+    background:linear-gradient(rgba(246,247,244,.78),rgba(246,247,244,.88)),url(bg.jpg) center/cover fixed no-repeat,linear-gradient(160deg,#e3f0df,#f6f7f4 60%); }
+  @media (prefers-color-scheme: dark) { body { background:linear-gradient(rgba(18,23,18,.78),rgba(18,23,18,.9)),url(bg.jpg) center/cover fixed no-repeat,linear-gradient(160deg,#1a2a1a,#121712 60%); } }
+  main { max-width:720px; margin:60px auto; padding:0 16px; }
+  @media (max-width:600px) { main { margin:24px auto; } }
   h1 { font-size:1.5rem; margin:8px 0 2px; } h2 { font-size:1.1rem; margin:0 0 8px; }
   .sub { color:var(--muted); margin:0 0 16px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
@@ -37,19 +40,47 @@
   a { color:var(--accent); word-break:break-all; } table { border-collapse:collapse; width:100%; } td { padding:3px 6px 3px 0; vertical-align:top; }
   .foot { font-size:.8rem; color:var(--muted); }
   [hidden] { display:none !important; }
+    .badge { display:inline-block; font-size:.78rem; letter-spacing:.04em; padding:3px 12px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); background:var(--card); margin-bottom:10px; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { font-size:2rem; margin:4px 0; } header .sub { margin:0 auto; max-width:560px; }
+  .card { box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .drop { display:block; border:2px dashed var(--accent); border-radius:12px; text-align:center; padding:26px 14px; cursor:pointer; background:rgba(47,125,50,.05); }
+  .drop.over { background:rgba(47,125,50,.16); }
+  .drop strong { display:block; font-size:1.05rem; } .drop input { display:none; }
+  #preview { display:none; max-height:260px; max-width:100%; border-radius:10px; border:1px solid var(--line); margin:12px auto 0; }
+  .samples { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px; }
+  .samples button { background:var(--card); padding:4px; border:1px solid var(--line); border-radius:10px; color:var(--ink); font-size:.75rem; width:92px; }
+  .samples img { width:100%; border-radius:6px; display:block; margin-bottom:2px; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:8px 0; }
+  .pills span { font-size:.85rem; padding:2px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); }
+  footer { text-align:center; }
 </style>
 </head>
 <body>
 <main>
-  <h1>EdgePlantX</h1>
-  <p class="sub">Plant disease check from a leaf photo. Runs inside your browser, so your photo never leaves this device. Gives the disease, how much of the leaf is affected, where the model looked, and organic advice.</p>
-
+    <header>
+    <span class="badge">Edge AI &bull; Client-Side Inference</span>
+    <h1>EdgePlantX</h1>
+    <p class="sub">Check a leaf photo for plant disease. It gives the disease, how much of the leaf is affected, where the model looked, and organic advice. Your photo never leaves this device.</p>
+  </header>
   <div class="card" id="loading">Loading the models (about 11 MB, only the first time)...</div>
 
-  <form class="card upload" id="f" hidden>
-    <input type="file" id="file" accept="image/*" required>
-    <button type="submit" id="b">Check leaf</button>
-    <small class="muted" style="flex-basis:100%">Tip: one leaf filling the frame, daylight, plain background. On a phone, choose "Take photo" to use the camera.</small>
+    <form class="card" id="f" hidden>
+    <label class="drop" id="drop" for="file">
+      <strong>Drop a leaf photo here, or tap to choose one</strong>
+      <small class="muted">On a phone you can take a photo with the camera. JPG or PNG.</small>
+      <input type="file" id="file" accept="image/*">
+    </label>
+    <div style="text-align:center"><img id="preview" alt="Preview of your leaf photo"></div>
+    <div style="text-align:center;margin-top:12px"><button type="submit" id="b" disabled>Check leaf</button></div>
+    <small class="muted" style="display:block;text-align:center;margin-top:8px">Tip: one leaf filling the frame, daylight, plain background.</small>
+    <p class="muted" style="text-align:center;margin:14px 0 4px"><small>No photo handy? Try a sample:</small></p>
+    <div class="samples" id="samples">
+      <button type="button" data-src="samples/tomato_early_blight.jpg"><img src="samples/tomato_early_blight.jpg" alt="">Tomato</button>
+      <button type="button" data-src="samples/potato_late_blight.jpg"><img src="samples/potato_late_blight.jpg" alt="">Potato</button>
+      <button type="button" data-src="samples/corn_cercospora.jpg"><img src="samples/corn_cercospora.jpg" alt="">Corn</button>
+      <button type="button" data-src="samples/apple_healthy.jpg"><img src="samples/apple_healthy.jpg" alt="">Apple</button>
+    </div>
   </form>
   <div class="card err" id="error" hidden></div>
 
@@ -64,11 +95,15 @@
       <figure><canvas id="c-cam" width="320" height="320"></canvas><figcaption>Where the model looked (red = most important)</figcaption></figure>
       <figure><canvas id="c-seg" width="320" height="320"></canvas><figcaption>Leaf (green) and affected area (red)</figcaption></figure>
     </div></div>
-    <div class="card"><h2>Severity</h2><div id="r-sev"></div></div>
+        <div class="card"><h2>Severity</h2><div id="r-sev"></div></div>
     <div class="card"><h2 id="r-adv-title">Advice</h2><div id="r-adv"></div></div>
     <p class="foot" id="r-time"></p>
   </div>
-  <p class="foot" id="status"></p>
+
+  <footer>
+    <div class="pills"><span>Apple</span><span>Corn</span><span>Potato</span><span>Soybean</span><span>Tomato</span></div>
+    <p class="foot">22 classes across 5 crops. Lightweight edge inference (MobileNetV3-Small + U-Net, ONNX) runs locally in your browser, with no server and no upload.</p>
+  </footer>
 </main>
 <script src="ort/ort.wasm.min.js"></script>
 <script src="app.js"></script>

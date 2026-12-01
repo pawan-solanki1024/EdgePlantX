@@ -226,12 +226,28 @@ async function init() {
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
   } catch (e) { $("loading").hidden = true; fail("The models could not be loaded: " + e.message); }
 }
-$("f").addEventListener("submit", async ev => {
-  ev.preventDefault(); $("error").hidden = true;
-  const file = $("file").files[0]; if (!file) return;
-  const b = $("b"); b.disabled = true; b.textContent = "Checking...";
-  try { await new Promise(r => setTimeout(r, 30)); show(await analyze(file)); }
+let currentFile = null;
+function setFile(file) {
+  currentFile = file; $("error").hidden = true;
+  const pv = $("preview"); if (pv.dataset.url) URL.revokeObjectURL(pv.dataset.url);
+  pv.dataset.url = URL.createObjectURL(file); pv.src = pv.dataset.url; pv.style.display = "block";
+  $("b").disabled = false;
+}
+async function run() {
+  if (!currentFile) return;
+  $("error").hidden = true; const b = $("b"); b.disabled = true; b.textContent = "Checking...";
+  try { await new Promise(r => setTimeout(r, 30)); show(await analyze(currentFile)); $("result").scrollIntoView({ behavior: "smooth", block: "start" }); }
   catch (e) { fail("That file could not be read as a photo. Use a JPG or PNG image. (" + e.message + ")"); }
   b.disabled = false; b.textContent = "Check leaf";
-});
+}
+$("f").addEventListener("submit", ev => { ev.preventDefault(); run(); });
+$("file").addEventListener("change", () => { const f = $("file").files[0]; if (f) setFile(f); });
+const drop = $("drop");
+["dragenter", "dragover"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f && f.type.startsWith("image/")) setFile(f); });
+document.querySelectorAll("#samples button").forEach(btn => btn.addEventListener("click", async () => {
+  try { const blob = await (await fetch(btn.dataset.src)).blob(); setFile(new File([blob], btn.dataset.src.split("/").pop(), { type: blob.type })); await run(); }
+  catch (e) { fail("Could not load the sample image."); }
+}));
 init();
